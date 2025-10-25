@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinOne — Universal Super Wallet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gradient-start: #0f0c29;
+            --gradient-middle: #302b63;
+            --gradient-end: #24243e;
+            --accent-primary: #00f5d4;
+            --accent-secondary: #9b5de5;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-middle), var(--gradient-end));
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 12, 41, 0.8);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 245, 212, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Problem Section */
+        .problem-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Solution Section */
+        .solution-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        /* User Journey */
+        .journey-stories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .story {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .story .emoji {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Waitlist Form */
+        .waitlist-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            font-size: 1rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: scale(1.05);
+        }
+
+        .dashboard-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* QR Code */
+        .qr-code {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        /* Payments Flow */
+        .payment-flow {
+            display: none;
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .mic-btn {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            margin: 30px auto;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .mic-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .verification {
+            display: none;
+        }
+
+        .code-display {
+            font-size: 2rem;
+            letter-spacing: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        /* Savings, Loans, Insurance Flows */
+        .flow-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+        }
+
+        /* Hidden Elements */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">FinOne</div>
+            <div class="nav-links">
+                <a href="#problem">Problem</a>
+                <a href="#solution">Solution</a>
+                <a href="#journey">Journey</a>
+                <a href="#waitlist">Join Waitlist</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Universal Super Wallet</h1>
+        <p>Banking for Everyone, Everywhere</p>
+        <p class="tagline">Breaking barriers with innovative financial solutions for the next billion users</p>
+        <button class="btn" onclick="showWaitlist()">Join Waitlist</button>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem">
+        <div class="container">
+            <h2 class="section-title">The Financial Inclusion Challenge</h2>
+            <div class="problem-cards">
+                <div class="card">
+                    <i class="fas fa-home"></i>
+                    <h3>Rural Users</h3>
+                    <p>Limited access to banking infrastructure and digital literacy</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-user-alt"></i>
+                    <h3>Seniors</h3>
+                    <p>Complex interfaces and lack of vernacular support</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Youth</h3>
+                    <p>Need for engaging, gamified financial education</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Gig Workers</h3>
+                    <p>Irregular income patterns and lack of credit history</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+        <div class="container">
+            <h2 class="section-title">Our Revolutionary Solutions</h2>
+            <div class="solution-cards">
+                <div class="card">
+                    <i class="fas fa-microphone-alt"></i>
+                    <h3>Vernacular Voice Payments</h3>
+                </div>
+                <div class="card">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Offline Access</h3>
+                </div>
+                <div class="card">
+                    <i class="fas fa-brain"></i>
+                    <h3>AI Credit Scoring</h3>
+                </div>
+                <div class="card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Gamified Literacy</h3>
+                </div>
+                <div class="card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Unified App</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Journey Section -->
+    <section id="journey">
+        <div class="container">
+            <h2 class="section-title">User Journey Stories</h2>
+            <div class="journey-stories">
+                <div class="story">
+                    <span class="emoji">🌾</span>
+                    <p>Priya, a farmer in rural Maharashtra, sends money to her daughter in Mumbai using just her voice in Marathi</p>
+                </div>
+                <div class="story">
+                    <span class="emoji">👴</span>
+                    <p>Ramesh, 65, checks his savings balance in Hindi without needing help from his grandson</p>
+                </div>
+                <div class="story">
+                    <span class="emoji">🎓</span>
+                    <p>Aryan earns financial literacy points while playing games and unlocks his first loan</p>
+                </div>
+                <div class="story">
+                    <span class="emoji">🛵</span>
+                    <p>Meera, a delivery driver, builds her credit score through consistent transactions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waitlist Form -->
+    <section id="waitlist">
+        <div class="container">
+            <h2 class="section-title">Join the FinOne Revolution</h2>
+            <div class="waitlist-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="language">Preferred Language</label>
+                    <select id="language">
+                        <option value="english">English</option>
+                        <option value="hindi">Hindi</option>
+                        <option value="tamil">Tamil</option>
+                        <option value="telugu">Telugu</option>
+                        <option value="kannada">Kannada</option>
+                        <option value="marathi">Marathi</option>
+                        <option value="bengali">Bengali</option>
+                        <option value="gujarati">Gujarati</option>
+                        <option value="malayalam">Malayalam</option>
+                        <option value="punjabi">Punjabi</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="submitWaitlist()">Join Waitlist</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 class="section-title">Your FinOne Dashboard</h2>
+                <button class="btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="dashboard-cards">
+                <div class="dashboard-card" onclick="showPaymentFlow()">
+                    <i class="fas fa-paper-plane"></i>
+                    <h3>Payments</h3>
+                    <p>Send & receive money</p>
+                </div>
+                <div class="dashboard-card" onclick="showFlow('savings')">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3>Savings Goals</h3>
+                    <p>Save for your future</p>
+                </div>
+                <div class="dashboard-card" onclick="showFlow('loans')">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Loans</h3>
+                    <p>Access quick loans</p>
+                </div>
+                <div class="dashboard-card" onclick="showFlow('insurance')">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Insurance</h3>
+                    <p>Protect your future</p>
+                </div>
+            </div>
+
+            <div class="qr-code">
+                <h3>Scan to Open FinOne</h3>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://finone.example.com" alt="QR Code">
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Flow -->
+    <div class="payment-flow" id="payment-flow">
+        <h2>Send Money with Voice</h2>
+        <button class="mic-btn" id="mic-btn" onclick="startVoiceInput()">
+            <i class="fas fa-microphone"></i>
+        </button>
+        <p id="voice-status">Click mic to speak your payment command</p>
+        <div id="command-display" class="hidden"></div>
+        
+        <div class="verification" id="verification">
+            <h3>Verification Code for Receiver</h3>
+            <div class="code-display" id="verification-code"></div>
+            <p>Share this code with the receiver to confirm transaction</p>
+            <button class="btn" onclick="simulateReceiverConfirmation()">Simulate Receiver Confirmation</button>
+        </div>
+    </div>
+
+    <!-- Generic Flow Template -->
+    <div class="payment-flow" id="generic-flow">
+        <h2 id="flow-title">Flow Title</h2>
+        <p>Select an amount:</p>
+        <div class="flow-options" id="flow-options">
+            <!-- Options will be populated by JS -->
+        </div>
+        <button class="btn" onclick="completeTransaction()">Complete Transaction</button>
+    </div>
+
+    <script>
+        // Global variables for rewards tracking (hidden from user)
+        let userRewards = {
+            senderPoints: 0,
+            receiverPoints: 0,
+            totalTransactions: 0
+        };
+
+        // Show waitlist form
+        function showWaitlist() {
+            document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Submit waitlist form
+        function submitWaitlist() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            if (name && email) {
+                document.querySelector('#waitlist').style.display = 'none';
+                document.querySelector('.dashboard').style.display = 'block';
+                document.querySelector('.dashboard').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Please fill in all fields');
+            }
+        }
+
+        // Logout
+        function logout() {
+            document.querySelector('.dashboard').style.display = 'none';
+            document.querySelector('#waitlist').style.display = 'block';
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+        }
+
+        // Show payment flow
+        function showPaymentFlow() {
+            document.querySelector('.dashboard').style.display = 'none';
+            document.getElementById('payment-flow').style.display = 'block';
+        }
+
+        // Show generic flow (savings, loans, insurance)
+        function showFlow(type) {
+            document.querySelector('.dashboard').style.display = 'none';
+            const flow = document.getElementById('generic-flow');
+            const title = document.getElementById('flow-title');
+            const options = document.getElementById('flow-options');
+            
+            // Reset options
+            options.innerHTML = '';
+            
+            // Set title and options based on type
+            switch(type) {
+                case 'savings':
+                    title.textContent = 'Create Savings Goal';
+                    [100, 500, 1000, 2000, 5000].forEach(amount => {
+                        const btn = document.createElement('button');
+                        btn.className = 'option-btn';
+                        btn.textContent = `₹${amount}`;
+                        btn.onclick = () => selectOption(btn);
+                        options.appendChild(btn);
+                    });
+                    break;
+                case 'loans':
+                    title.textContent = 'Apply for Loan';
+                    [5000, 10000, 20000, 50000, 100000].forEach(amount => {
+                        const btn = document.createElement('button');
+                        btn.className = 'option-btn';
+                        btn.textContent = `₹${amount}`;
+                        btn.onclick = () => selectOption(btn);
+                        options.appendChild(btn);
+                    });
+                    break;
+                case 'insurance':
+                    title.textContent = 'Buy Insurance';
+                    [500, 1000, 2000, 5000, 10000].forEach(amount => {
+                        const btn = document.createElement('button');
+                        btn.className = 'option-btn';
+                        btn.textContent = `₹${amount}/year`;
+                        btn.onclick = () => selectOption(btn);
+                        options.appendChild(btn);
+                    });
+                    break;
+            }
+            
+            flow.style.display = 'block';
+        }
+
+        // Select option in flows
+        function selectOption(button) {
+            // Remove selected class from all buttons
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked button
+            button.classList.add('selected');
+        }
+
+        // Complete transaction in generic flows
+        function completeTransaction() {
+            const selected = document.querySelector('.option-btn.selected');
+            if (selected) {
+                alert(`Transaction completed for ${selected.textContent}!`);
+                hideAllFlows();
+                document.querySelector('.dashboard').style.display = 'block';
+            } else {
+                alert('Please select an amount');
+            }
+        }
+
+        // Hide all flows
+        function hideAllFlows() {
+            document.getElementById('payment-flow').style.display = 'none';
+            document.getElementById('generic-flow').style.display = 'none';
+        }
+
+        // Start voice input simulation
+        function startVoiceInput() {
+            const status = document.getElementById('voice-status');
+            const micBtn = document.getElementById('mic-btn');
+            
+            status.textContent = "Listening... Speak now";
+            micBtn.style.background = "linear-gradient(45deg, #ff6b6b, #ffa502)";
+            
+            // Simulate voice recognition after 2 seconds
+            setTimeout(() => {
+                // Simulated command - in real app, this would come from SpeechRecognition API
+                const commands = [
+                    "Send ₹500 to Raghav Gupta",
+                    "Transfer ₹1000 to Priya Sharma",
+                    "Pay ₹250 to Amit Kumar"
+                ];
+                
+                const command = commands[Math.floor(Math.random() * commands.length)];
+                processVoiceCommand(command);
+            }, 2000);
+        }
+
+        // Process voice command
+        function processVoiceCommand(command) {
+            document.getElementById('voice-status').textContent = "Processing...";
+            document.getElementById('mic-btn').style.background = "linear-gradient(45deg, var(--accent-primary), var(--accent-secondary))";
+            
+            // Display command
+            const commandDisplay = document.getElementById('command-display');
+            commandDisplay.textContent = `Command: "${command}"`;
+            commandDisplay.classList.remove('hidden');
+            
+            // Generate verification code
+            const verificationCode = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('verification-code').textContent = verificationCode;
+            
+            // Show verification section
+            document.getElementById('verification').style.display = 'block';
+        }
+
+        // Simulate receiver confirmation
+        function simulateReceiverConfirmation() {
+            // Grant points to both sender and receiver (hidden logic)
+            userRewards.senderPoints += 10;
+            userRewards.receiverPoints += 10;
+            userRewards.totalTransactions += 1;
+            
+            alert("Transaction successful! Both parties have been rewarded internally.");
+            
+            // Reset payment flow
+            document.getElementById('payment-flow').style.display = 'none';
+            document.getElementById('command-display').classList.add('hidden');
+            document.getElementById('verification').style.display = 'none';
+            document.querySelector('.dashboard').style.display = 'block';
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
